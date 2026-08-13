@@ -1,0 +1,2628 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Медресе Амина</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-dark: #1a4d3e;
+            --green: #2d6a55;
+            --green-light: #3d8a6f;
+            --gold: #c9a227;
+            --gold-light: #e8c96a;
+            --cream: #faf6ef;
+            --cream-dark: #f0e8da;
+            --text: #2c2c2c;
+            --text-light: #6b6b6b;
+            --white: #ffffff;
+            --shadow: 0 10px 40px rgba(26, 77, 62, 0.12);
+            --shadow-hover: 0 20px 50px rgba(26, 77, 62, 0.2);
+            --radius: 20px;
+        }
+
+        * {
+            margin: 0;
+
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== DECORATIVE ISLAMIC PATTERN ===== */
+        .pattern-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.04;
+            background-image: 
+                radial-gradient(circle at 25% 25%, var(--green) 1px, transparent 1px),
+                radial-gradient(circle at 75% 75%, var(--green) 1px, transparent 1px),
+                radial-gradient(circle at 50% 50%, var(--gold) 1.5px, transparent 1.5px);
+            background-size: 60px 60px;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(26, 77, 62, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--green-dark);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--green-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ===== LANGUAGE SWITCHER ===== */
+        .languages {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            padding: 8px 14px;
+            border: 2px solid var(--green);
+            border-radius: 25px;
+            background: transparent;
+            color: var(--green-dark);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .lang-btn:hover {
+            background: var(--green);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 77, 62, 0.3);
+        }
+
+        .lang-btn.active {
+            background: var(--green);
+            color: white;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 60px;
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 50%, var(--green-light) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 30%, rgba(201, 162, 39, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 70%, rgba(255, 255, 255, 0.08) 0%, transparent 40%);
+            animation: heroGlow 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroGlow {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-30px, 20px) rotate(5deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero-ornament {
+            font-size: 40px;
+            color: var(--gold-light);
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-divider {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 0 auto 30px;
+            border-radius: 2px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-text {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--green-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(201, 162, 39, 0.4);
+            animation: fadeInUp 1s ease 0.8s both;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(201, 162, 39, 0.5);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: var(--green-dark);
+            text-align: center;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 17px;
+            max-width: 600px;
+            margin: 0 auto 50px;
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            margin: 0 auto 30px;
+            border-radius: 2px;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about {
+            background: var(--white);
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--green-dark);
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .feature-item {
+            background: var(--cream);
+            padding: 25px;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .feature-item h4 {
+            color: var(--green-dark);
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .feature-item p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* ===== TEACHERS PORTFOLIO ===== */
+        .teachers {
+            background: var(--white);
+        }
+
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .teacher-card {
+            background: linear-gradient(180deg, var(--cream) 0%, var(--cream-dark) 100%);
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .teacher-avatar {
+            width: 180px;
+            height: 230px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, var(--green-dark), var(--green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 44px;
+            margin: 0 auto 20px;
+            color: white;
+            box-shadow: 0 10px 25px rgba(26, 77, 62, 0.3);
+            border: 3px solid var(--gold);
+        }
+
+        .teacher-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 27%;
+            border-radius: inherit;
+        }
+
+        .teacher-name {
+            font-family: 'Playfair Display', serif;
+            color: var(--green-dark);
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .teacher-subject {
+            color: var(--gold);
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .teacher-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-align: left;
+        }
+
+        .teacher-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: var(--text-light);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .teacher-info-icon {
+            font-size: 18px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* ===== PROGRAMS SECTION ===== */
+        .programs {
+            background: linear-gradient(180deg, var(--cream) 0%, var(--cream-dark) 100%);
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .program-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 35px 25px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(26, 77, 62, 0.06);
+        }
+
+        .program-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .program-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .program-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .program-card:hover .program-icon {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .program-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--green-dark);
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .program-card p {
+            color: var(--text-light);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ===== HADITH BOOKS ===== */
+        .program-card .books-section {
+            display: none;
+        }
+
+        .books-section {
+            max-width: 1100px;
+            margin: 80px auto 0;
+            text-align: center;
+        }
+
+        .books-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--green-dark);
+            margin-bottom: 10px;
+        }
+
+        .books-subtitle {
+            color: var(--text-light);
+            font-size: 15px;
+            margin-bottom: 40px;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .book-item {
+            text-align: center;
+        }
+
+        .book-cover {
+            width: 200px;
+            height: 280px;
+            margin: 0 auto 20px;
+            border-radius: 5px 15px 15px 5px;
+            position: relative;
+            box-shadow: -8px 8px 20px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .book-cover:hover {
+            transform: translateY(-10px) rotate(-2deg);
+            box-shadow: -12px 15px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .book-cover::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+        }
+
+        .book-cover::after {
+            content: '';
+            position: absolute;
+            inset: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            pointer-events: none;
+        }
+
+        .book-cover-1 {
+            background: linear-gradient(135deg, #1a4d3e, #2d6a55);
+        }
+
+        .book-cover-2 {
+            background: linear-gradient(135deg, #8b6914, #c9a227);
+        }
+
+        .book-cover-3 {
+            background: linear-gradient(135deg, #1a3a5c, #2d5a8b);
+        }
+
+        .book-arabic {
+            font-size: 26px;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 15px;
+            font-family: 'Traditional Arabic', 'Times New Roman', serif;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .book-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: white;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .book-author {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            font-style: italic;
+        }
+
+        .book-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--green-dark);
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        /* ===== BOOKS MODAL ===== */
+        .books-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(26, 77, 62, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .books-modal-overlay.active {
+            display: flex;
+        }
+
+        .books-modal {
+            background: var(--white);
+            border-radius: 24px;
+            max-width: 900px;
+            width: 100%;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            animation: modalIn 0.4s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .books-modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: var(--green-dark);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .books-modal-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 15px;
+            margin-bottom: 40px;
+        }
+
+        .book-detail {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 30px;
+            padding: 30px;
+            background: var(--cream);
+            border-radius: var(--radius);
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .book-detail:hover {
+            border-color: var(--gold);
+            box-shadow: var(--shadow);
+            transform: translateY(-3px);
+        }
+
+        .book-detail-cover {
+            width: 180px;
+            height: 250px;
+            border-radius: 5px 15px 15px 5px;
+            position: relative;
+            box-shadow: -8px 8px 20px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            margin: 0 auto;
+        }
+
+        .book-detail-cover::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+        }
+
+        .book-detail-cover::after {
+            content: '';
+            position: absolute;
+            inset: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            pointer-events: none;
+        }
+
+        .book-detail-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--green-dark);
+            margin-bottom: 8px;
+        }
+
+        .book-detail-author {
+            color: var(--gold);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .book-detail-desc {
+            color: var(--text-light);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .book-features {
+            list-style: none;
+            padding: 0;
+        }
+
+        .book-features li {
+            padding: 6px 0;
+            padding-left: 25px;
+            position: relative;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .book-features li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-size: 14px;
+        }
+
+        .books-modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: var(--cream);
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--green-dark);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .books-modal-close:hover {
+            background: var(--green);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        @media (max-width: 768px) {
+            .book-detail {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .book-detail-cover {
+                margin-bottom: 20px;
+            }
+
+            .book-features li {
+                text-align: left;
+            }
+
+            .books-modal {
+                padding: 30px 20px;
+            }
+        }
+
+        /* ===== ADMISSION SECTION ===== */
+        .admission {
+            background: var(--white);
+        }
+
+        .admission-steps {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            padding: 30px 20px;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--green), var(--green-light));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 20px rgba(26, 77, 62, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .step:hover .step-number {
+            transform: scale(1.1);
+            box-shadow: 0 12px 30px rgba(26, 77, 62, 0.4);
+        }
+
+        .step h3 {
+            color: var(--green-dark);
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .step-interview {
+            cursor: pointer;
+            border-radius: var(--radius);
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .step-interview:hover,
+        .step-interview:focus-visible {
+            background: var(--cream);
+            outline: none;
+            transform: translateY(-4px);
+        }
+
+        .interview-hint {
+            display: block;
+            margin-top: 12px;
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .interview-questions {
+            margin: 25px 0 0;
+            padding-left: 24px;
+            color: var(--text-light);
+        }
+
+        .interview-questions li {
+            margin-bottom: 14px;
+            padding-left: 6px;
+        }
+
+        .interview-question {
+            display: block;
+            color: var(--green-dark);
+            font-weight: 600;
+        }
+
+        .interview-answer {
+            width: 100%;
+            min-height: 82px;
+            margin-top: 8px;
+            padding: 12px 14px;
+            border: 1px solid var(--cream-dark);
+            border-radius: 12px;
+            color: var(--text);
+            font: inherit;
+            line-height: 1.5;
+            resize: vertical;
+        }
+
+        .interview-answer:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.16);
+        }
+
+        .interview-submit {
+            display: block;
+            margin: 28px auto 0;
+            padding: 13px 30px;
+            border: 0;
+            border-radius: 50px;
+            background: var(--green);
+            color: var(--white);
+            cursor: pointer;
+            font: inherit;
+            font-weight: 600;
+        }
+
+        .interview-success {
+            display: none;
+            margin-top: 18px;
+            text-align: center;
+            color: var(--green-dark);
+            font-weight: 600;
+        }
+
+        .interview-success.active {
+            display: block;
+        }
+
+        .admission-btn {
+            display: block;
+            margin: 50px auto 0;
+            padding: 16px 50px;
+            background: linear-gradient(135deg, var(--green), var(--green-light));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(26, 77, 62, 0.3);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .admission-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(26, 77, 62, 0.4);
+        }
+
+        /* ===== CONTACTS SECTION ===== */
+        .contacts {
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 100%);
+            color: white;
+        }
+
+        .contacts .section-title {
+            color: white;
+        }
+
+        .contacts .section-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .contacts .section-divider {
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .contacts-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 36px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .contact-item h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--gold-light);
+        }
+
+        .contact-item p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 15px;
+        }
+
+        .contact-item a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: var(--gold-light);
+        }
+
+        /* ===== CONTACT MODAL ===== */
+        .contact-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(26, 77, 62, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 4000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .contact-modal-overlay.active {
+            display: flex;
+        }
+
+        .contact-modal {
+            background: var(--white);
+            border-radius: 24px;
+            max-width: 400px;
+            width: 100%;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            animation: modalIn 0.4s ease;
+            text-align: center;
+        }
+
+        .contact-modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: var(--green-dark);
+            margin-bottom: 10px;
+        }
+
+        .contact-modal-phone {
+            color: var(--gold);
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .contact-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-option {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .contact-option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-option-icon {
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-option-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+
+        .contact-option-call {
+            background: linear-gradient(135deg, #34b7f1, #128C7E);
+        }
+
+        .contact-option-sms {
+            background: linear-gradient(135deg, #7c4dff, #536dfe);
+        }
+
+        .contact-option-telegram {
+            background: linear-gradient(135deg, #2AABEE, #229ED9);
+        }
+
+        .contact-option-instagram {
+            background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+
+        .contact-modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: var(--cream);
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--green-dark);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .contact-modal-close:hover {
+            background: var(--green);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        /* ===== APPLICATION MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(26, 77, 62, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: 24px;
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            animation: modalIn 0.4s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: var(--cream);
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--green-dark);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            background: var(--green);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--green-dark);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .modal-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--green-dark);
+            margin-bottom: 8px;
+        }
+
+        .form-group label .required {
+            color: #e74c3c;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--cream-dark);
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--cream);
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--green);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(45, 106, 85, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--green), var(--green-light));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(26, 77, 62, 0.3);
+            font-family: 'Inter', sans-serif;
+            margin-top: 10px;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(26, 77, 62, 0.4);
+        }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .form-success.active {
+            display: block;
+        }
+
+        .form-success-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            display: block;
+            animation: successPop 0.5s ease;
+        }
+
+        @keyframes successPop {
+            0% { transform: scale(0); }
+            70% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .form-success h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--green-dark);
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .form-success p {
+            color: var(--text-light);
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+        .form-success-btn {
+            padding: 12px 40px;
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-success-btn:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 480px) {
+            .modal {
+                padding: 30px 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .modal-title {
+                font-size: 24px;
+            }
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--green-dark);
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer .footer-ornament {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--gold);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero-subtitle {
+                font-size: 16px;
+                letter-spacing: 2px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .programs-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+
+            .admission-steps {
+                grid-template-columns: 1fr;
+            }
+
+            .contacts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .languages {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero-text {
+                font-size: 16px;
+            }
+
+            .hero-btn {
+                padding: 14px 30px;
+                font-size: 14px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+        }
+        /* ===== SCROLL REVEAL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="pattern-bg"></div>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav>
+        <a href="#" class="nav-logo">Медресе <span>Амина</span></a>
+        <ul class="nav-links">
+            <li><a href="#about">О медресе</a></li>
+            <li><a href="#programs">Обучение</a></li>
+            <li><a href="#admission">Поступление</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+        </ul>
+        <div class="languages">
+            <button class="lang-btn active" onclick="changeLanguage('ru')">🇷🇺 Русский</button>
+            <button class="lang-btn" onclick="changeLanguage('ky')">🇰🇬 Кыргызча</button>
+            <button class="lang-btn" onclick="changeLanguage('en')">🇬🇧 English</button>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+        <div class="hero-content">
+            <span class="hero-ornament">☪</span>
+            <h1 id="title">Медресе Амина</h1>
+            <p class="hero-subtitle" id="subtitle">Знания. Вера. Воспитание.</p>
+            <div class="hero-divider"></div>
+            <p class="hero-text" id="description">
+                Медресе Амина — место, где девушки получают знания,
+                изучают Коран, хадисы, фикх и другие исламские науки.
+            </p>
+            <a href="#programs" class="hero-btn" id="heroBtn">Наши направления</a>
+        </div>
+    </header>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="about" id="about">
+        <h2 class="section-title" id="aboutTitle">О медресе</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle" id="aboutSubtitle">Мы создаём атмосферу знаний, духовности и воспитания</p>
+        <div class="about-content">
+            <div class="about-text">
+                <h3 id="aboutHeading">Добро пожаловать в Медресе Амина!</h3>
+                <p id="aboutText1">Наше медресе — это место, где девушки получают глубокие знания об исламе, изучают Коран, хадисы, фикх и другие исламские науки в тёплой и поддерживающей атмосфере.</p>
+                <p id="aboutText2">Мы верим, что образование — это путь к духовному росту и гармонии. Наши преподаватели помогают каждой ученице раскрыть свой потенциал и укрепить веру.</p>
+            </div>
+            <div class="about-features">
+                <div class="feature-item">
+                    <span class="feature-icon">📖</span>
+                    <h4 id="feature1Title">Глубокие знания</h4>
+                    <p id="feature1Text">Изучение Корана и исламских наук</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🤝</span>
+                    <h4 id="feature2Title">Духовное воспитание</h4>
+                    <p id="feature2Text">Формирование нравственности и веры</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">👩‍🏫</span>
+                    <h4 id="feature3Title">Опытные преподаватели</h4>
+                    <p id="feature3Text">Знания от квалифицированных наставников</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">💚</span>
+                    <h4 id="feature4Title">Тёплая атмосфера</h4>
+                    <p id="feature4Text">Поддержка и забота о каждой ученице</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TEACHERS ===== -->
+    <section class="teachers" id="teachers">
+        <h2 class="section-title" id="teachersTitle">Наши преподаватели</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle" id="teachersSubtitle">Квалифицированные наставники с опытом преподавания</p>
+        <div class="teachers-grid">
+            <div class="teacher-card">
+                <div class="teacher-avatar"><img src="assets/munira-teacher.png" alt="Цеахунова Мунира Сулеймановна"></div>
+                <h3 class="teacher-name" id="teacherName">Цеахунова Мунира Сулеймановна</h3>
+                <p class="teacher-subject" id="teacherSubject">Преподаватель по акыде</p>
+                <div class="teacher-info">
+                    <div class="teacher-info-item">
+                        <span class="teacher-info-icon">📖</span>
+                        <span id="teacherEducation">Образование: 5 лет обучения в медресе имени Амина</span>
+                    </div>
+                    <div class="teacher-info-item">
+                        <span class="teacher-info-icon">💼</span>
+                        <span id="teacherExperience">Опыт преподавания: более 3 лет</span>
+                    </div>
+                    <div class="teacher-info-item">
+                        <span class="teacher-info-icon">📚</span>
+                        <span id="teacherSubjectDetail">Предмет: Акыда (основы вероубеждения)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROGRAMS ===== -->
+    <section class="programs" id="programs">
+        <h2 class="section-title" id="programTitle">Наши направления</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle" id="programSubtitle">Пять основных дисциплин, которые изучают наши ученицы</p>
+        <div class="programs-grid">
+            <div class="program-card">
+                <span class="program-icon">⚖️</span>
+                <h3 id="prog1Title">Шариат</h3>
+                <p id="prog1Text">Изучение исламского права и норм поведения</p>
+            </div>
+            <div class="program-card" style="cursor: pointer;" onclick="openTafsirBooksModal()">
+                <span class="program-icon">📜</span>
+                <h3 id="prog2Title">Тафсир</h3>
+                <p id="prog2Text">Толкование и понимание смыслов Корана</p>
+                <p style="color: var(--gold); font-size: 13px; margin-top: 10px; font-weight: 600;" id="tafsirClickHint">👆 Нажмите, чтобы увидеть книги</p>
+            </div>
+            <div class="program-card" style="cursor: pointer;" onclick="openBooksModal()">
+                <span class="program-icon">🕌</span>
+                <h3 id="prog3Title">Хадис</h3>
+                <p id="prog3Text">Изучение изречений Пророка Мухаммада (мир ему)</p>
+                <p style="color: var(--gold); font-size: 13px; margin-top: 10px; font-weight: 600;" id="clickHint">👆 Нажмите, чтобы увидеть книги</p>
+                <div class="books-section">
+                    <h4 class="books-title" id="booksTitle">Книги, которые мы проходим</h4>
+                    <p class="books-subtitle" id="booksSubtitle">Основные книги по хадисам</p>
+                    <div class="books-grid">
+                        <div class="book-item">
+                            <div class="book-cover book-cover-1">
+                                <span class="book-arabic">مشكاة المصابيح</span>
+                                <span class="book-title" id="book1Title">Мишкат аль-Масабих</span>
+                                <span class="book-author" id="book1Author">аль-Хатиб ат-Табризи</span>
+                            </div>
+                            <p class="book-name" id="book1Name">Мишкат аль-Масабих</p>
+                        </div>
+                        <div class="book-item">
+                            <div class="book-cover book-cover-2">
+                                <span class="book-arabic">رياض الصالحين</span>
+                                <span class="book-title" id="book2Title">Риядус-Солихин</span>
+                                <span class="book-author" id="book2Author">имам ан-Навави</span>
+                            </div>
+                            <p class="book-name" id="book2Name">Риядус-Солихин</p>
+                        </div>
+                        <div class="book-item">
+                            <div class="book-cover book-cover-3">
+                                <span class="book-arabic">زاد الطالبين</span>
+                                <span class="book-title" id="book3Title">Заду-т-Толибин</span>
+                                <span class="book-author" id="book3Author">учебное пособие</span>
+                            </div>
+                            <p class="book-name" id="book3Name">Заду-т-Толибин</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="program-card">
+                <span class="program-icon">📚</span>
+                <h3 id="prog4Title">Фикх</h3>
+                <p id="prog4Text">Исламская юриспруденция и практические нормы</p>
+            </div>
+            <div class="program-card">
+                <span class="program-icon">💫</span>
+                <h3 id="prog5Title">Тасаввуф</h3>
+                <p id="prog5Text">Духовное очищение и воспитание сердца</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ADMISSION ===== -->
+    <section class="admission" id="admission">
+        <h2 class="section-title" id="admissionTitle">Поступление</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle" id="admissionSubtitle">Как стать ученицей Медресе Амина</p>
+        <div class="admission-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3 id="step1Title">Заявка</h3>
+                <p id="step1Text">Подайте заявку на поступление</p>
+            </div>
+            <div class="step step-interview" role="button" tabindex="0" onclick="openInterviewModal()" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openInterviewModal(); }">
+                <div class="step-number">2</div>
+                <h3 id="step2Title">Собеседование</h3>
+                <p id="step2Text">Пройдите собеседование с администрацией</p>
+                <span class="interview-hint">Нажмите, чтобы посмотреть вопросы</span>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3 id="step3Title">Зачисление</h3>
+                <p id="step3Text">Начните обучение в медресе</p>
+            </div>
+        </div>
+        <button class="admission-btn" id="admissionBtn" onclick="openModal()">Подать заявку</button>
+    </section>
+
+    <!-- ===== CONTACTS ===== -->
+    <section class="contacts" id="contacts">
+        <h2 class="section-title" id="contactsTitle">Контакты</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle" id="contactsSubtitle">Свяжитесь с нами — мы всегда рады помочь</p>
+        <div class="contacts-grid">
+            <div class="contact-item">
+                <span class="contact-icon">📍</span>
+                <h3 id="addressTitle">Адрес</h3>
+                <p id="addressText">г. Бишкек, ул. Узбекская 135</p>
+                <p style="color: var(--gold-light); font-size: 13px; font-weight: 600; margin-top: 8px;">
+                    <a href="https://2gis.kg/bishkek/search/Узбекская%20135" target="_blank" style="color: var(--gold-light); text-decoration: underline;">📍 Открыть в 2ГИС</a>
+                </p>
+            </div>
+            <div class="contact-item">
+                <span class="contact-icon">📞</span>
+                <h3 id="phoneTitle">Телефон</h3>
+                <p><a href="#" onclick="openContactModal(); return false;" id="phoneText">+996 555 669 670</a></p>
+            </div>
+            <div class="contact-item">
+                <span class="contact-icon">✉️</span>
+                <h3 id="emailTitle">Email</h3>
+                <p><a href="mailto:info@amina-madrasah.kg" id="emailText">info@amina-madrasah.kg</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TAFSIR BOOKS MODAL ===== -->
+    <div class="books-modal-overlay" id="tafsirBooksModal">
+        <div class="books-modal">
+            <button class="books-modal-close" onclick="closeTafsirBooksModal()">✕</button>
+            <h2 class="books-modal-title" id="tafsirBooksModalTitle">Книги по тафсиру</h2>
+            <p class="books-modal-subtitle" id="tafsirBooksModalSubtitle">Нажмите на книгу, чтобы узнать больше</p>
+
+            <div class="book-detail" style="cursor: pointer;">
+                <div class="book-detail-cover book-cover-1">
+                    <span class="book-arabic">تفسير الجلالين</span>
+                    <span class="book-title" id="tafsirBook1Title">Тафсир Джалялейн</span>
+                    <span class="book-author" id="tafsirBook1Author">Джалалуддин аль-Махалли и Джалалуддин ас-Суюти</span>
+                </div>
+                <div class="book-detail-info">
+                    <h3 id="tafsirBook1Name">Тафсир Джалялейн</h3>
+                    <p class="book-detail-author" id="tafsirBook1AuthorName">Джалалуддин аль-Махалли и Джалалуддин ас-Суюти</p>
+                    <p class="book-detail-desc" id="tafsirBook1Desc">«Тафсир Джалялейн» («Толкование двух Джалялей») — один из самых известных и широко используемых тафсиров Корана. Составлен двумя великими учёными: Джалалуддином аль-Махалли и его учеником Джалалуддином ас-Суюти. Книга отличается краткостью и ясностью изложения, что делает её идеальной для начинающих изучать тафсир.</p>
+                    <ul class="book-features" id="tafsirBook1Features">
+                        <li>Краткое и ясное толкование Корана</li>
+                        <li>Составлен двумя великими учёными</li>
+                        <li>Идеален для начинающих</li>
+                        <li>Используется в медресе по всему миру</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="book-detail" style="cursor: pointer;">
+                <div class="book-detail-cover book-cover-2">
+                    <span class="book-arabic">تفسير ابن كثير</span>
+                    <span class="book-title" id="tafsirBook2Title">Тафсир Ибн Касира</span>
+                    <span class="book-author" id="tafsirBook2Author">Ибн Касир</span>
+                </div>
+                <div class="book-detail-info">
+                    <h3 id="tafsirBook2Name">Тафсир Ибн Касира</h3>
+                    <p class="book-detail-author" id="tafsirBook2AuthorName">Ибн Касир</p>
+                    <p class="book-detail-desc" id="tafsirBook2Desc">«Тафсир Ибн Касира» — один из самых авторитетных и подробных тафсиров Корана, написанный выдающимся учёным Ибн Касиром. Книга объясняет аяты Корана через другие аяты, хадисы Пророка (мир ему) и высказывания сподвижников. Это один из самых уважаемых тафсиров в исламском мире.</p>
+                    <ul class="book-features" id="tafsirBook2Features">
+                        <li>Один из самых авторитетных тафсиров</li>
+                        <li>Объясняет Коран через Коран и хадисы</li>
+                        <li>Подробное толкование каждого аята</li>
+                        <li>Уважаемый во всём исламском мире</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="book-detail" style="cursor: pointer;">
+                <div class="book-detail-cover book-cover-3">
+                    <span class="book-arabic">تفسير السعدي</span>
+                    <span class="book-title" id="tafsirBook3Title">Тафсир ас-Саади</span>
+                    <span class="book-author" id="tafsirBook3Author">Абдуррахман ас-Саади</span>
+                </div>
+                <div class="book-detail-info">
+                    <h3 id="tafsirBook3Name">Тафсир ас-Саади</h3>
+                    <p class="book-detail-author" id="tafsirBook3AuthorName">Абдуррахман ас-Саади</p>
+                    <p class="book-detail-desc" id="tafsirBook3Desc">«Тафсир ас-Саади» — современный и доступный тафсир Корана, написанный шейхом Абдуррахманом ас-Саади. Книга отличается простым языком, ясными объяснениями и практическими выводами из аятов. Отлично подходит для современного читателя.</p>
+                    <ul class="book-features" id="tafsirBook3Features">
+                        <li>Современный и доступный тафсир</li>
+                        <li>Простой и ясный язык</li>
+                        <li>Практические выводы из аятов</li>
+                        <li>Подходит для современного читателя</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CONTACT MODAL ===== -->
+    <div class="contact-modal-overlay" id="contactModal">
+        <div class="contact-modal">
+            <button class="contact-modal-close" onclick="closeContactModal()">✕</button>
+            <h2 class="contact-modal-title" id="contactModalTitle">Связаться с нами</h2>
+            <p class="contact-modal-phone" id="contactModalPhone">+996 555 669 670</p>
+            <div class="contact-options">
+                <a href="https://wa.me/996555669670" target="_blank" class="contact-option contact-option-whatsapp">
+                    <span class="contact-option-icon">💬</span>
+                    <span id="contactWhatsApp">WhatsApp</span>
+                </a>
+                <a href="https://t.me/996555669670" target="_blank" class="contact-option contact-option-telegram">
+                    <span class="contact-option-icon">✈️</span>
+                    <span id="contactTelegram">Telegram</span>
+                </a>
+                <a href="https://instagram.com/tseahunova_" target="_blank" class="contact-option contact-option-instagram">
+                    <span class="contact-option-icon">📸</span>
+                    <span id="contactInstagram">Instagram</span>
+                </a>
+                <a href="tel:+996555669670" class="contact-option contact-option-call">
+                    <span class="contact-option-icon">📞</span>
+                    <span id="contactCall">Позвонить</span>
+                </a>
+                <a href="sms:+996555669670" class="contact-option contact-option-sms">
+                    <span class="contact-option-icon">✉️</span>
+                    <span id="contactSms">Сообщение (SMS)</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== BOOKS MODAL ===== -->
+    <div class="books-modal-overlay" id="booksModal">
+        <div class="books-modal">
+            <button class="books-modal-close" onclick="closeBooksModal()">✕</button>
+            <h2 class="books-modal-title" id="booksModalTitle">Книги по хадисам</h2>
+            <p class="books-modal-subtitle" id="booksModalSubtitle">Нажмите на книгу, чтобы узнать больше</p>
+
+            <div class="book-detail" onclick="toggleBookInfo('book1Info')" style="cursor: pointer;">
+                <div class="book-detail-cover book-cover-1">
+                    <span class="book-arabic">مشكاة المصابيح</span>
+                    <span class="book-title" id="detailBook1Title">Мишкат аль-Масабих</span>
+                    <span class="book-author" id="detailBook1Author">аль-Хатиб ат-Табризи</span>
+                </div>
+                <div class="book-detail-info">
+                    <h3 id="detailBook1Name">Мишкат аль-Масабих</h3>
+                    <p class="book-detail-author" id="detailBook1AuthorName">аль-Хатиб ат-Табризи</p>
+                    <p class="book-detail-desc" id="detailBook1Desc">«Мишкат аль-Масабих» — один из самых известных сборников хадисов, составленный аль-Хатибом ат-Табризи. Книга объединяет хадисы из всех шести достоверных сборников (Сахих аль-Бухари, Сахих Муслим и др.) и является важнейшим учебным пособием по хадисоведению.</p>
+                    <ul class="book-features" id="detailBook1Features">
+                        <li>Содержит более 4700 хадисов</li>
+                        <li>Объединяет все шесть достоверных сборников</li>
+                        <li>Классифицирует хадисы по темам</li>
+                        <li>Используется в медресе по всему миру</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="book-detail" onclick="toggleBookInfo('book2Info')" style="cursor: pointer;">
+                <div class="book-detail-cover book-cover-2">
+                    <span class="book-arabic">رياض الصالحين</span>
+                    <span class="book-title" id="detailBook2Title">Риядус-Солихин</span>
+                    <span class="book-author" id="detailBook2Author">имам ан-Навави</span>
+                </div>
+                <div class="book-detail-info">
+                    <h3 id="detailBook2Name">Риядус-Солихин</h3>
+                    <p class="book-detail-author" id="detailBook2AuthorName">имам ан-Навави</p>
+                    <p class="book-detail-desc" id="detailBook2Desc">«Риядус-Солихин» («Сады праведных») — знаменитый сборник хадисов имама ан-Навави. Книга охватывает все аспекты жизни мусульманина: нравственность, поклонение, взаимоотношения с людьми. Это одна из самых читаемых книг в исламском мире.</p>
+                    <ul class="book-features" id="detailBook2Features">
+                        <li>Содержит около 1900 хадисов</li>
+                        <li>Охватывает все сферы жизни мусульманина</li>
+                        <li>Разделена на 372 главы по темам</li>
+                        <li>Переведена на десятки языков мира</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="book-detail" onclick="toggleBookInfo('book3Info')" style="cursor: pointer;">
+                <div class="book-detail-cover book-cover-3">
+                    <span class="book-arabic">زاد الطالبين</span>
+                    <span class="book-title" id="detailBook3Title">Заду-т-Толибин</span>
+                    <span class="book-author" id="detailBook3Author">учебное пособие</span>
+                </div>
+                <div class="book-detail-info">
+                    <h3 id="detailBook3Name">Заду-т-Толибин</h3>
+                    <p class="book-detail-author" id="detailBook3AuthorName">учебное пособие</p>
+                    <p class="book-detail-desc" id="detailBook3Desc">«Заду-т-Толибин» («Припасы ищущих знания») — учебное пособие, специально составленное для студентов медресе. Книга содержит избранные хадисы с пояснениями, адаптированные для начинающих изучать хадисоведение.</p>
+                    <ul class="book-features" id="detailBook3Features">
+                        <li>Адаптировано для начинающих</li>
+                        <li>Содержит пояснения к хадисам</li>
+                        <li>Удобная структура для обучения</li>
+                        <li>Используется в учебной программе медресе</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== APPLICATION MODAL ===== -->
+    <div class="books-modal-overlay" id="interviewModal">
+        <div class="books-modal">
+            <button class="books-modal-close" onclick="closeInterviewModal()">✕</button>
+            <h2 class="books-modal-title">Вопросы для собеседования</h2>
+            <p class="books-modal-subtitle">Подготовьте искренние и спокойные ответы перед поступлением.</p>
+            <form id="interviewForm" onsubmit="submitInterviewAnswers(event)">
+                <ol class="interview-questions">
+                    <li><label class="interview-question" for="interviewAnswer1">Почему вы хотите учиться в медресе?</label><textarea class="interview-answer" id="interviewAnswer1" name="motivation" placeholder="Ваш ответ"></textarea></li>
+                    <li><label class="interview-question" for="interviewAnswer2">Что вы уже знаете об исламе и какие предметы хотите изучать?</label><textarea class="interview-answer" id="interviewAnswer2" name="knowledge" placeholder="Ваш ответ"></textarea></li>
+                    <li><label class="interview-question" for="interviewAnswer3">Есть ли у вас опыт чтения Корана или изучения арабского языка?</label><textarea class="interview-answer" id="interviewAnswer3" name="experience" placeholder="Ваш ответ"></textarea></li>
+                    <li><label class="interview-question" for="interviewAnswer4">Сможете ли вы соблюдать расписание занятий и правила медресе?</label><textarea class="interview-answer" id="interviewAnswer4" name="schedule" placeholder="Ваш ответ"></textarea></li>
+                    <li><label class="interview-question" for="interviewAnswer5">Какую цель вы ставите перед собой в обучении?</label><textarea class="interview-answer" id="interviewAnswer5" name="goal" placeholder="Ваш ответ"></textarea></li>
+                    <li><label class="interview-question" for="interviewAnswer6">Есть ли у вас вопросы об обучении, проживании или распорядке дня?</label><textarea class="interview-answer" id="interviewAnswer6" name="questions" placeholder="Ваш ответ"></textarea></li>
+                </ol>
+                <button class="interview-submit" type="submit">Отправить ответы в WhatsApp</button>
+                <p class="interview-success" id="interviewSuccess">Открываем WhatsApp с подготовленным сообщением.</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== APPLICATION MODAL ===== -->
+    <div class="modal-overlay" id="applicationModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div id="formContainer">
+                <h2 class="modal-title" id="modalTitle">Подать заявку</h2>
+                <p class="modal-subtitle" id="modalSubtitle">Заполните форму, и мы свяжемся с вами</p>
+                <form id="applicationForm" onsubmit="submitForm(event)">
+                    <div class="form-group">
+                        <label for="fullName" id="labelFullName">Ф.И.О <span class="required">*</span></label>
+                        <input type="text" id="fullName" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="birthYear" id="labelBirthYear">Год рождения <span class="required">*</span></label>
+                            <input type="number" id="birthYear" min="1950" max="2015" placeholder="2005" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nationality" id="labelNationality">Национальность <span class="required">*</span></label>
+                            <input type="text" id="nationality" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="education" id="labelEducation">Образование <span class="required">*</span></label>
+                        <select id="education" required>
+                            <option value="" id="educationPlaceholder">Выберите образование</option>
+                            <option value="secondary" id="educationSecondary">Среднее</option>
+                            <option value="secondary_special" id="educationSecondarySpecial">Среднее специальное</option>
+                            <option value="higher" id="educationHigher">Высшее</option>
+                            <option value="incomplete_higher" id="educationIncompleteHigher">Незаконченное высшее</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="address" id="labelAddress">Адрес <span class="required">*</span></label>
+                        <input type="text" id="address" placeholder="г. Бишкек, ул. ..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone" id="labelPhone">Номер телефона <span class="required">*</span></label>
+                        <input type="tel" id="phone" placeholder="+996 ___ ___ ___" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="about" id="labelAbout">О себе</label>
+                        <textarea id="about" placeholder="Расскажите немного о себе..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit" id="submitBtn">Отправить заявку</button>
+                </form>
+            </div>
+            <div class="form-success" id="formSuccess">
+                <span class="form-success-icon">✅</span>
+                <h3 id="successTitle">Заявка отправлена!</h3>
+                <p id="successText">Спасибо! Мы свяжемся с вами в ближайшее время.</p>
+                <button class="form-success-btn" onclick="closeModal()" id="successBtn">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="footer-ornament">☪</div>
+        <p id="footer">© 2026 Медресе Амина</p>
+    </footer>
+
+    <script>
+        function openContactModal() {
+            document.getElementById('contactModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeContactModal() {
+            document.getElementById('contactModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close contact modal when clicking outside
+        document.getElementById('contactModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeContactModal();
+            }
+        });
+
+        function openTafsirBooksModal() {
+            document.getElementById('tafsirBooksModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeTafsirBooksModal() {
+            document.getElementById('tafsirBooksModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close tafsir books modal when clicking outside
+        document.getElementById('tafsirBooksModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeTafsirBooksModal();
+            }
+        });
+
+        function openBooksModal() {
+            document.getElementById('booksModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBooksModal() {
+            document.getElementById('booksModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function openInterviewModal() {
+            document.getElementById('interviewModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeInterviewModal() {
+            document.getElementById('interviewModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function submitInterviewAnswers(event) {
+            event.preventDefault();
+            const questions = [
+                'Почему вы хотите учиться в медресе?',
+                'Что вы уже знаете об исламе и какие предметы хотите изучать?',
+                'Есть ли у вас опыт чтения Корана или изучения арабского языка?',
+                'Сможете ли вы соблюдать расписание занятий и правила медресе?',
+                'Какую цель вы ставите перед собой в обучении?',
+                'Есть ли у вас вопросы об обучении, проживании или распорядке дня?'
+            ];
+            const answers = Array.from(document.querySelectorAll('.interview-answer'));
+            const message = ['Ответы для собеседования'].concat(
+                answers.map((answer, index) => `${index + 1}. ${questions[index]}\n${answer.value || '—'}`)
+            ).join('\n\n');
+
+            document.getElementById('interviewSuccess').classList.add('active');
+            window.open(`https://wa.me/996555669670?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+        }
+
+        // Close books modal when clicking outside
+        document.getElementById('booksModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeBooksModal();
+            }
+        });
+
+        document.getElementById('interviewModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeInterviewModal();
+            }
+        });
+
+        function openModal() {
+            document.getElementById('applicationModal').classList.add('active');
+            document.getElementById('formContainer').style.display = 'block';
+            document.getElementById('formSuccess').classList.remove('active');
+            document.getElementById('applicationForm').reset();
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('applicationModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+            document.getElementById('formContainer').style.display = 'none';
+            document.getElementById('formSuccess').classList.add('active');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('applicationModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeInterviewModal();
+                closeBooksModal();
+                closeTafsirBooksModal();
+                closeContactModal();
+            }
+        });
+
+        function changeLanguage(language) {
+            // Update active button
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const translations = {
+                ru: {
+                    title: "Медресе Амина",
+                    subtitle: "Знания. Вера. Воспитание.",
+                    description: "Медресе Амина — место, где девушки получают знания, изучают Коран, хадисы, фикх и другие исламские науки.",
+                    heroBtn: "Наши направления",
+                    aboutTitle: "О медресе",
+                    aboutSubtitle: "Мы создаём атмосферу знаний, духовности и воспитания",
+                    aboutHeading: "Добро пожаловать в Медресе Амина!",
+                    aboutText1: "Наше медресе — это место, где девушки получают глубокие знания об исламе, изучают Коран, хадисы, фикх и другие исламские науки в тёплой и поддерживающей атмосфере.",
+                    aboutText2: "Мы верим, что образование — это путь к духовному росту и гармонии. Наши преподаватели помогают каждой ученице раскрыть свой потенциал и укрепить веру.",
+                    feature1Title: "Глубокие знания",
+                    feature1Text: "Изучение Корана и исламских наук",
+                    feature2Title: "Духовное воспитание",
+                    feature2Text: "Формирование нравственности и веры",
+                    feature3Title: "Опытные преподаватели",
+                    feature3Text: "Знания от квалифицированных наставников",
+                    feature4Title: "Тёплая атмосфера",
+                    feature4Text: "Поддержка и забота о каждой ученице",
+                    programTitle: "Наши направления",
+                    programSubtitle: "Пять основных дисциплин, которые изучают наши ученицы",
+                    prog1Title: "Шариат",
+                    prog1Text: "Изучение исламского права и норм поведения",
+                    prog2Title: "Тафсир",
+                    prog2Text: "Толкование и понимание смыслов Корана",
+                    tafsirClickHint: "👆 Нажмите, чтобы увидеть книги",
+                    tafsirBooksModalTitle: "Книги по тафсиру",
+                    tafsirBooksModalSubtitle: "Нажмите на книгу, чтобы узнать больше",
+                    tafsirBook1Title: "Тафсир Джалялейн",
+                    tafsirBook1Author: "Джалалуддин аль-Махалли и Джалалуддин ас-Суюти",
+                    tafsirBook1Name: "Тафсир Джалялейн",
+                    tafsirBook1Desc: "«Тафсир Джалялейн» («Толкование двух Джалялей») — один из самых известных и широко используемых тафсиров Корана. Составлен двумя великими учёными: Джалалуддином аль-Махалли и его учеником Джалалуддином ас-Суюти. Книга отличается краткостью и ясностью изложения, что делает её идеальной для начинающих изучать тафсир.",
+                    tafsirBook1Features: ["Краткое и ясное толкование Корана", "Составлен двумя великими учёными", "Идеален для начинающих", "Используется в медресе по всему миру"],
+                    tafsirBook2Title: "Тафсир Ибн Касира",
+                    tafsirBook2Author: "Ибн Касир",
+                    tafsirBook2Name: "Тафсир Ибн Касира",
+                    tafsirBook2Desc: "«Тафсир Ибн Касира» — один из самых авторитетных и подробных тафсиров Корана, написанный выдающимся учёным Ибн Касиром. Книга объясняет аяты Корана через другие аяты, хадисы Пророка (мир ему) и высказывания сподвижников. Это один из самых уважаемых тафсиров в исламском мире.",
+                    tafsirBook2Features: ["Один из самых авторитетных тафсиров", "Объясняет Коран через Коран и хадисы", "Подробное толкование каждого аята", "Уважаемый во всём исламском мире"],
+                    tafsirBook3Title: "Тафсир ас-Саади",
+                    tafsirBook3Author: "Абдуррахман ас-Саади",
+                    tafsirBook3Name: "Тафсир ас-Саади",
+                    tafsirBook3Desc: "«Тафсир ас-Саади» — современный и доступный тафсир Корана, написанный шейхом Абдуррахманом ас-Саади. Книга отличается простым языком, ясными объяснениями и практическими выводами из аятов. Отлично подходит для современного читателя.",
+                    tafsirBook3Features: ["Современный и доступный тафсир", "Простой и ясный язык", "Практические выводы из аятов", "Подходит для современного читателя"],
+                    prog3Title: "Хадис",
+                    prog3Text: "Изучение изречений Пророка Мухаммада (мир ему)",
+                    booksTitle: "Книги, которые мы проходим",
+                    booksSubtitle: "Основные книги по хадисам",
+                    clickHint: "👆 Нажмите, чтобы увидеть книги",
+                    booksModalTitle: "Книги по хадисам",
+                    booksModalSubtitle: "Нажмите на книгу, чтобы узнать больше",
+                    book1Title: "Мишкат аль-Масабих",
+                    book1Author: "аль-Хатиб ат-Табризи",
+                    book1Name: "Мишкат аль-Масабих",
+                    detailBook1Desc: "«Мишкат аль-Масабих» — один из самых известных сборников хадисов, составленный аль-Хатибом ат-Табризи. Книга объединяет хадисы из всех шести достоверных сборников (Сахих аль-Бухари, Сахих Муслим и др.) и является важнейшим учебным пособием по хадисоведению.",
+                    detailBook1Features: ["Содержит более 4700 хадисов", "Объединяет все шесть достоверных сборников", "Классифицирует хадисы по темам", "Используется в медресе по всему миру"],
+                    book2Title: "Риядус-Солихин",
+                    book2Author: "имам ан-Навави",
+                    book2Name: "Риядус-Солихин",
+                    detailBook2Desc: "«Риядус-Солихин» («Сады праведных») — знаменитый сборник хадисов имама ан-Навави. Книга охватывает все аспекты жизни мусульманина: нравственность, поклонение, взаимоотношения с людьми. Это одна из самых читаемых книг в исламском мире.",
+                    detailBook2Features: ["Содержит около 1900 хадисов", "Охватывает все сферы жизни мусульманина", "Разделена на 372 главы по темам", "Переведена на десятки языков мира"],
+                    book3Title: "Заду-т-Толибин",
+                    book3Author: "учебное пособие",
+                    book3Name: "Заду-т-Толибин",
+                    detailBook3Desc: "«Заду-т-Толибин» («Припасы ищущих знания») — учебное пособие, специально составленное для студентов медресе. Книга содержит избранные хадисы с пояснениями, адаптированные для начинающих изучать хадисоведение.",
+                    detailBook3Features: ["Адаптировано для начинающих", "Содержит пояснения к хадисам", "Удобная структура для обучения", "Используется в учебной программе медресе"],
+                    prog4Title: "Фикх",
+                    prog4Text: "Исламская юриспруденция и практические нормы",
+                    prog5Title: "Тасаввуф",
+                    prog5Text: "Духовное очищение и воспитание сердца",
+                    admissionTitle: "Поступление",
+                    admissionSubtitle: "Как стать ученицей Медресе Амина",
+                    step1Title: "Заявка",
+                    step1Text: "Подайте заявку на поступление",
+                    step2Title: "Собеседование",
+                    step2Text: "Пройдите собеседование с администрацией",
+                    step3Title: "Зачисление",
+                    step3Text: "Начните обучение в медресе",
+                    admissionBtn: "Подать заявку",
+                    contactsTitle: "Контакты",
+                    contactsSubtitle: "Свяжитесь с нами — мы всегда рады помочь",
+                    addressTitle: "Адрес",
+                    addressText: "г. Бишкек, ул. Узбекская 135",
+                    phoneTitle: "Телефон",
+                    phoneText: "+996 555 669 670",
+                    contactModalTitle: "Связаться с нами",
+                    contactModalPhone: "+996 555 669 670",
+                    contactWhatsApp: "WhatsApp",
+                    contactTelegram: "Telegram",
+                    contactCall: "Позвонить",
+                    contactSms: "Сообщение (SMS)",
+                    contactInstagram: "Instagram",
+                    emailTitle: "Email",
+                    emailText: "info@amina-madrasah.kg",
+                    footer: "© 2026 Медресе Амина",
+                    modalTitle: "Подать заявку",
+                    modalSubtitle: "Заполните форму, и мы свяжемся с вами",
+                    labelFullName: "Ф.И.О",
+                    labelBirthYear: "Год рождения",
+                    labelNationality: "Национальность",
+                    labelEducation: "Образование",
+                    labelAddress: "Адрес",
+                    labelPhone: "Номер телефона",
+                    labelAbout: "О себе",
+                    educationPlaceholder: "Выберите образование",
+                    educationSecondary: "Среднее",
+                    educationSecondarySpecial: "Среднее специальное",
+                    educationHigher: "Высшее",
+                    educationIncompleteHigher: "Незаконченное высшее",
+                    submitBtn: "Отправить заявку",
+                    successTitle: "Заявка отправлена!",
+                    successText: "Спасибо! Мы свяжемся с вами в ближайшее время.",
+                    successBtn: "Закрыть"
+                },
+                ky: {
+                    title: "Амина медресеси",
+                    subtitle: "Билим. Ыйман. Тарбия.",
+                    description: "Амина медресеси — кыздар билим алып, Куран, хадис, фикх жана башка ислам илимдерин үйрөнгөн билим берүү жайы.",
+                    heroBtn: "Биздин багыттар",
+                    aboutTitle: "Медресе жөнүндө",
+                    aboutSubtitle: "Биз билим, руханият жана тарбия атмосферасын түзөбүз",
+                    aboutHeading: "Амина медресесине кош келиңиздер!",
+                    aboutText1: "Биздин медресе — кыздар ислам жөнүндө терең билим алып, Куран, хадис, фикх жана башка ислам илимдерин жылуу жана колдоочу атмосферада үйрөнгөн жай.",
+                    aboutText2: "Биз билим берүү рухий өсүү жана гармонияга жол экенине ишенебиз. Биздин мугалимдер ар бир окуучунун потенциалын ачууга жана ыйманын бекемдөөгө жардам беришет.",
+                    feature1Title: "Терең билим",
+                    feature1Text: "Куран жана ислам илимдерин үйрөнүү",
+                    feature2Title: "Рухий тарбия",
+                    feature2Text: "Адеп-ахлак жана ыйманды калыптандыруу",
+                    feature3Title: "Тажрыйбалуу мугалимдер",
+                    feature3Text: "Квалификациялуу насаатчылардан билим",
+                    feature4Title: "Жылуу атмосфера",
+                    feature4Text: "Ар бир окуучуга колдоо жана камкордук",
+                    programTitle: "Биздин багыттар",
+                    programSubtitle: "Биздин окуучулар үйрөнгөн беш негизги дисциплина",
+                    prog1Title: "Шариат",
+                    prog1Text: "Ислам укугун жана жүрүм-турум нормаларын үйрөнүү",
+                    prog2Title: "Тафсир",
+                    prog2Text: "Курандын маанилерин түшүндүрүү жана чечмелөө",
+                    tafsirClickHint: "👆 Китептерди көрүү үчүн басыңыз",
+                    tafsirBooksModalTitle: "Тафсир боюнча китептер",
+                    tafsirBooksModalSubtitle: "Көбүрөөк билүү үчүн китепке басыңыз",
+                    tafsirBook1Title: "Тафсир Жалялейн",
+                    tafsirBook1Author: "Жалалуддин аль-Махалли жана Жалалуддин ас-Суюти",
+                    tafsirBook1Name: "Тафсир Жалялейн",
+                    tafsirBook1Desc: "«Тафсир Жалялейн» («Эки Жалялдын чечмелөөсү») — Курандын эң белгилүү жана кеңири колдонулган тафсирлеринин бири. Эки улуу окумуштуу: Жалалуддин аль-Махалли жана анын шакирти Жалалуддин ас-Суюти тарабынан түзүлгөн. Китеп кыскалыгы жана тактыгы менен айырмаланат, бул аны тафсирди жаңы үйрөнө баштагандар үчүн идеалдуу кылат.",
+                    tafsirBook1Features: ["Курандын кыска жана так чечмелөөсү", "Эки улуу окумуштуу тарабынан түзүлгөн", "Жаңы баштагандар үчүн идеалдуу", "Дүйнө жүзүндөгү медреселерде колдонулат"],
+                    tafsirBook2Title: "Тафсир Ибн Касир",
+                    tafsirBook2Author: "Ибн Касир",
+                    tafsirBook2Name: "Тафсир Ибн Касир",
+                    tafsirBook2Desc: "«Тафсир Ибн Касир» — көрүнүктүү окумуштуу Ибн Касир жазган Курандын эң ыйгарым укуктуу жана толук тафсирлеринин бири. Китеп Куран аяттарын башка аяттар, Пайгамбардын (ага алейхиссалам) хадистери жана сахабалардын сөздөрү аркылуу түшүндүрөт.",
+                    tafsirBook2Features: ["Эң ыйгарым укуктуу тафсирлердин бири", "Куранды Куран жана хадистер аркылуу түшүндүрөт", "Ар бир аяттын толук чечмелөөсү", "Бүткүл ислам дүйнөсүндө урматталат"],
+                    tafsirBook3Title: "Тафсир ас-Саади",
+                    tafsirBook3Author: "Абдуррахман ас-Саади",
+                    tafsirBook3Name: "Тафсир ас-Саади",
+                    tafsirBook3Desc: "«Тафсир ас-Саади» — шейх Абдуррахман ас-Саади жазган заманбап жана жеткиликтүү тафсир. Китеп жөнөкөй тили, так түшүндүрмөлөрү жана аяттардан практикалык жыйынтыктар чыгаруу менен айырмаланат. Заманбап окурман үчүн эң ылайыктуу.",
+                    tafsirBook3Features: ["Заманбап жана жеткиликтүү тафсир", "Жөнөкөй жана так тил", "Аяттардан практикалык жыйынтыктар", "Заманбап окурманга ылайыктуу"],
+                    prog3Title: "Хадис",
+                    prog3Text: "Пайгамбарыбыздын (ага алейхиссалам) сөздөрүн үйрөнүү",
+                    booksTitle: "Биз өткөн китептер",
+                    booksSubtitle: "Хадис боюнча негизги китептер",
+                    clickHint: "👆 Китептерди көрүү үчүн басыңыз",
+                    booksModalTitle: "Хадис боюнча китептер",
+                    booksModalSubtitle: "Көбүрөөк билүү үчүн китепке басыңыз",
+                    book1Title: "Мишкат аль-Масабих",
+                    book1Author: "аль-Хатиб ат-Табризи",
+                    book1Name: "Мишкат аль-Масабих",
+                    detailBook1Desc: "«Мишкат аль-Масабих» — аль-Хатиб ат-Табризи түзгөн эң белгилүү хадис жыйнактарынын бири. Китеп алты ырасталган жыйнактагы (Сахих аль-Бухари, Сахих Муслим ж.б.) хадистерди бириктирет жана хадис илимин үйрөнүүдө эң маанилүү окуу куралы болуп саналат.",
+                    detailBook1Features: ["4700дөн ашык хадис камтыйт", "Алты ырасталган жыйнакты бириктирет", "Хадистерди темалар боюнча классификациялайт", "Дүйнө жүзүндөгү медреселерде колдонулат"],
+                    book2Title: "Риядус-Солихин",
+                    book2Author: "имам ан-Навави",
+                    book2Name: "Риядус-Солихин",
+                    detailBook2Desc: "«Риядус-Солихин» («Салихтардын бактары») — имам ан-Нававинин белгилүү хадис жыйнагы. Китеп мусулмандын жашоосунун бардык тармактарын камтыйт: адеп-ахлак, ибадат, адамдар менен мамиле. Бул ислам дүйнөсүндөгү эң көп окулган китептердин бири.",
+                    detailBook2Features: ["Болжол менен 1900 хадис камтыйт", "Мусулмандын жашоосунун бардык чөйрөсүн камтыйт", "Темалар боюнча 372 бөлүмгө бөлүнгөн", "Дүйнөнүн ондогон тилдерине которулган"],
+                    book3Title: "Заду-т-Толибин",
+                    book3Author: "окуу китеби",
+                    book3Name: "Заду-т-Толибин",
+                    detailBook3Desc: "«Заду-т-Толибин» («Билим издөөчүлөрдүн азыгы») — медресе студенттери үчүн атайын түзүлгөн окуу куралы. Китеп хадис илимин жаңы үйрөнө баштагандар үчүн ылайыкталган түшүндүрмөлөрү менен тандалган хадистерди камтыйт.",
+                    detailBook3Features: ["Жаңы баштагандар үчүн ылайыкталган", "Хадистерге түшүндүрмөлөрдү камтыйт", "Окуу үчүн ыңгайлуу түзүлүш", "Медресенин окуу программасында колдонулат"],
+                    prog4Title: "Фикх",
+                    prog4Text: "Ислам юриспруденциясы жана практикалык нормалар",
+                    prog5Title: "Тасаввуф",
+                    prog5Text: "Рухий тазалануу жана жүрөктү тарбиялоо",
+                    admissionTitle: "Кабыл алуу",
+                    admissionSubtitle: "Амина медресесинин окуучусу кантип болот",
+                    step1Title: "Арыз",
+                    step1Text: "Кабыл алууга арыз тапшырыңыз",
+                    step2Title: "Сүйлөшүү",
+                    step2Text: "Администрация менен сүйлөшүүдөн өтүңүз",
+                    step3Title: "Кабыл алуу",
+                    step3Text: "Медреседе окууну баштаңыз",
+                    admissionBtn: "Арыз тапшыруу",
+                    contactsTitle: "Байланыш",
+                    contactsSubtitle: "Биз менен байланышыңыз — биз ар дайым жардам берүүгө даярбыз",
+                    addressTitle: "Дарек",
+                    addressText: "Бишкек шаары, Өзбек көчөсү 135",
+                    phoneTitle: "Телефон",
+                    phoneText: "+996 555 669 670",
+                    contactModalTitle: "Биз менен байланышыңыз",
+                    contactModalPhone: "+996 555 669 670",
+                    contactWhatsApp: "WhatsApp",
+                    contactTelegram: "Telegram",
+                    contactCall: "Чалуу",
+                    contactSms: "Билдирүү (SMS)",
+                    contactInstagram: "Instagram",
+                    emailTitle: "Email",
+                    emailText: "info@amina-madrasah.kg",
+                    footer: "© 2026 Амина медресеси",
+                    modalTitle: "Арыз тапшыруу",
+                    modalSubtitle: "Форманы толтуруңуз, биз сиз менен байланышабыз",
+                    labelFullName: "Аты-жөнү",
+                    labelBirthYear: "Туулган жылы",
+                    labelNationality: "Улуту",
+                    labelEducation: "Билими",
+                    labelAddress: "Дареги",
+                    labelPhone: "Телефон номери",
+                    labelAbout: "Өзүңүз жөнүндө",
+                    educationPlaceholder: "Билимин тандаңыз",
+                    educationSecondary: "Орто",
+                    educationSecondarySpecial: "Орто атайын",
+                    educationHigher: "Жогорку",
+                    educationIncompleteHigher: "Толук эмес жогорку",
+                    submitBtn: "Арыз жөнөтүү",
+                    successTitle: "Арыз жөнөтүлдү!",
+                    successText: "Рахмат! Биз сиз менен жакын арада байланышабыз.",
+                    successBtn: "Жабуу"
+                },
+                en: {
+                    title: "Amina Madrasah",
+                    subtitle: "Knowledge. Faith. Character.",
+                    description: "Amina Madrasah is a place where girls gain knowledge and study the Quran, Hadith, Fiqh and other Islamic sciences.",
+                    heroBtn: "Our Programs",
+                    aboutTitle: "About Us",
+                    aboutSubtitle: "We create an atmosphere of knowledge, spirituality and education",
+                    aboutHeading: "Welcome to Amina Madrasah!",
+                    aboutText1: "Our madrasah is a place where girls gain deep knowledge about Islam, studying the Quran, Hadith, Fiqh and other Islamic sciences in a warm and supportive atmosphere.",
+                    aboutText2: "We believe that education is a path to spiritual growth and harmony. Our teachers help every student reach her potential and strengthen her faith.",
+                    feature1Title: "Deep Knowledge",
+                    feature1Text: "Study of the Quran and Islamic sciences",
+                    feature2Title: "Spiritual Education",
+                    feature2Text: "Building morality and faith",
+                    feature3Title: "Experienced Teachers",
+                    feature3Text: "Knowledge from qualified mentors",
+                    feature4Title: "Warm Atmosphere",
+                    feature4Text: "Support and care for every student",
+                    programTitle: "Our Programs",
+                    programSubtitle: "Five main disciplines studied by our students",
+                    prog1Title: "Shariah",
+                    prog1Text: "Study of Islamic law and norms of conduct",
+                    prog2Title: "Tafsir",
+                    prog2Text: "Interpretation and understanding of the Quran",
+                    tafsirClickHint: "👆 Click to see the books",
+                    tafsirBooksModalTitle: "Tafsir Books",
+                    tafsirBooksModalSubtitle: "Click on a book to learn more",
+                    tafsirBook1Title: "Tafsir al-Jalalayn",
+                    tafsirBook1Author: "Jalaluddin al-Mahalli and Jalaluddin as-Suyuti",
+                    tafsirBook1Name: "Tafsir al-Jalalayn",
+                    tafsirBook1Desc: "Tafsir al-Jalalayn (Interpretation of the Two Jalals) is one of the most famous and widely used tafsirs of the Quran. It was compiled by two great scholars: Jalaluddin al-Mahalli and his student Jalaluddin as-Suyuti. The book is distinguished by its brevity and clarity, making it ideal for beginners studying tafsir.",
+                    tafsirBook1Features: ["Concise and clear interpretation of the Quran", "Compiled by two great scholars", "Ideal for beginners", "Used in madrasahs worldwide"],
+                    tafsirBook2Title: "Tafsir Ibn Kathir",
+                    tafsirBook2Author: "Ibn Kathir",
+                    tafsirBook2Name: "Tafsir Ibn Kathir",
+                    tafsirBook2Desc: "Tafsir Ibn Kathir is one of the most authoritative and detailed tafsirs of the Quran, written by the eminent scholar Ibn Kathir. The book explains the verses of the Quran through other verses, hadiths of the Prophet (peace be upon him) and the sayings of the Companions. It is one of the most respected tafsirs in the Islamic world.",
+                    tafsirBook2Features: ["One of the most authoritative tafsirs", "Explains the Quran through the Quran and hadiths", "Detailed interpretation of every verse", "Respected throughout the Islamic world"],
+                    tafsirBook3Title: "Tafsir as-Saadi",
+                    tafsirBook3Author: "Abdurrahman as-Saadi",
+                    tafsirBook3Name: "Tafsir as-Saadi",
+                    tafsirBook3Desc: "Tafsir as-Saadi is a modern and accessible tafsir of the Quran, written by Sheikh Abdurrahman as-Saadi. The book is distinguished by its simple language, clear explanations and practical conclusions from the verses. It is perfect for the modern reader.",
+                    tafsirBook3Features: ["Modern and accessible tafsir", "Simple and clear language", "Practical conclusions from the verses", "Suitable for the modern reader"],
+                    prog3Title: "Hadith",
+                    prog3Text: "Study of the sayings of Prophet Muhammad (peace be upon him)",
+                    booksTitle: "Books We Study",
+                    booksSubtitle: "Main books on Hadith",
+                    clickHint: "👆 Click to see the books",
+                    booksModalTitle: "Hadith Books",
+                    booksModalSubtitle: "Click on a book to learn more",
+                    book1Title: "Mishkat al-Masabih",
+                    book1Author: "al-Khatib al-Tabrizi",
+                    book1Name: "Mishkat al-Masabih",
+                    detailBook1Desc: "Mishkat al-Masabih is one of the most famous collections of hadith, compiled by al-Khatib al-Tabrizi. The book combines hadiths from all six authentic collections (Sahih al-Bukhari, Sahih Muslim, etc.) and is an essential textbook for studying hadith sciences.",
+                    detailBook1Features: ["Contains over 4700 hadiths", "Combines all six authentic collections", "Classifies hadiths by topics", "Used in madrasahs worldwide"],
+                    book2Title: "Riyad as-Salihin",
+                    book2Author: "Imam an-Nawawi",
+                    book2Name: "Riyad as-Salihin",
+                    detailBook2Desc: "Riyad as-Salihin (Gardens of the Righteous) is a famous collection of hadith by Imam an-Nawawi. The book covers all aspects of a Muslim's life: morality, worship, and relationships with people. It is one of the most widely read books in the Islamic world.",
+                    detailBook2Features: ["Contains about 1900 hadiths", "Covers all spheres of a Muslim's life", "Divided into 372 chapters by topics", "Translated into dozens of languages"],
+                    book3Title: "Zad at-Talibin",
+                    book3Author: "textbook",
+                    book3Name: "Zad at-Talibin",
+                    detailBook3Desc: "Zad at-Talibin (Provisions for Seekers of Knowledge) is a textbook specially compiled for madrasah students. The book contains selected hadiths with explanations, adapted for beginners studying hadith sciences.",
+                    detailBook3Features: ["Adapted for beginners", "Contains explanations of hadiths", "Convenient structure for learning", "Used in the madrasah curriculum"],
+                    prog4Title: "Fiqh",
+                    prog4Text: "Islamic jurisprudence and practical norms",
+                    prog5Title: "Tasawwuf",
+                    prog5Text: "Spiritual purification and heart education",
+                    admissionTitle: "Admission",
+                    admissionSubtitle: "How to become a student of Amina Madrasah",
+                    step1Title: "Application",
+                    step1Text: "Submit your application for admission",
+                    step2Title: "Interview",
+                    step2Text: "Have an interview with the administration",
+                    step3Title: "Enrollment",
+                    step3Text: "Start studying at the madrasah",
+                    admissionBtn: "Apply Now",
+                    contactsTitle: "Contacts",
+                    contactsSubtitle: "Contact us — we are always happy to help",
+                    addressTitle: "Address",
+                    addressText: "Bishkek, st. Uzbekskaya 135",
+                    phoneTitle: "Phone",
+                    phoneText: "+996 555 669 670",
+                    contactModalTitle: "Contact Us",
+                    contactModalPhone: "+996 555 669 670",
+                    contactWhatsApp: "WhatsApp",
+                    contactTelegram: "Telegram",
+                    contactCall: "Call",
+                    contactSms: "Message (SMS)",
+                    contactInstagram: "Instagram",
+                    emailTitle: "Email",
+                    emailText: "info@amina-madrasah.kg",
+                    footer: "© 2026 Amina Madrasah",
+                    modalTitle: "Apply Now",
+                    modalSubtitle: "Fill out the form and we will contact you",
+                    labelFullName: "Full Name",
+                    labelBirthYear: "Year of Birth",
+                    labelNationality: "Nationality",
+                    labelEducation: "Education",
+                    labelAddress: "Address",
+                    labelPhone: "Phone Number",
+                    labelAbout: "About Yourself",
+                    educationPlaceholder: "Select education",
+                    educationSecondary: "Secondary",
+                    educationSecondarySpecial: "Secondary special",
+                    educationHigher: "Higher",
+                    educationIncompleteHigher: "Incomplete higher",
+                    submitBtn: "Submit Application",
+                    successTitle: "Application Submitted!",
+                    successText: "Thank you! We will contact you soon.",
+                    successBtn: "Close"
+                }
+            };
+
+            const t = translations[language];
+            document.getElementById("title").textContent = t.title;
+            document.getElementById("subtitle").textContent = t.subtitle;
+            document.getElementById("description").textContent = t.description;
+            document.getElementById("heroBtn").textContent = t.heroBtn;
+            document.getElementById("aboutTitle").textContent = t.aboutTitle;
+            document.getElementById("aboutSubtitle").textContent = t.aboutSubtitle;
+            document.getElementById("aboutHeading").textContent = t.aboutHeading;
+            document.getElementById("aboutText1").textContent = t.aboutText1;
+            document.getElementById("aboutText2").textContent = t.aboutText2;
+            document.getElementById("feature1Title").textContent = t.feature1Title;
+            document.getElementById("feature1Text").textContent = t.feature1Text;
+            document.getElementById("feature2Title").textContent = t.feature2Title;
+            document.getElementById("feature2Text").textContent = t.feature2Text;
+            document.getElementById("feature3Title").textContent = t.feature3Title;
+            document.getElementById("feature3Text").textContent = t.feature3Text;
+            document.getElementById("feature4Title").textContent = t.feature4Title;
+            document.getElementById("feature4Text").textContent = t.feature4Text;
+            document.getElementById("programTitle").textContent = t.programTitle;
+            document.getElementById("programSubtitle").textContent = t.programSubtitle;
+            document.getElementById("prog1Title").textContent = t.prog1Title;
+            document.getElementById("prog1Text").textContent = t.prog1Text;
+            document.getElementById("prog2Title").textContent = t.prog2Title;
+            document.getElementById("prog2Text").textContent = t.prog2Text;
+            document.getElementById("prog3Title").textContent = t.prog3Title;
+            document.getElementById("prog3Text").textContent = t.prog3Text;
+            document.getElementById("prog4Title").textContent = t.prog4Title;
+            document.getElementById("prog4Text").textContent = t.prog4Text;
+            document.getElementById("prog5Title").textContent = t.prog5Title;
+            document.getElementById("prog5Text").textContent = t.prog5Text;
+            document.getElementById("admissionTitle").textContent = t.admissionTitle;
+            document.getElementById("admissionSubtitle").textContent = t.admissionSubtitle;
+            document.getElementById("step1Title").textContent = t.step1Title;
+            document.getElementById("step1Text").textContent = t.step1Text;
+            document.getElementById("step2Title").textContent = t.step2Title;
+            document.getElementById("step2Text").textContent = t.step2Text;
+            document.getElementById("step3Title").textContent = t.step3Title;
+            document.getElementById("step3Text").textContent = t.step3Text;
+            document.getElementById("admissionBtn").textContent = t.admissionBtn;
+            document.getElementById("contactsTitle").textContent = t.contactsTitle;
+            document.getElementById("contactsSubtitle").textContent = t.contactsSubtitle;
+            document.getElementById("addressTitle").textContent = t.addressTitle;
+            document.getElementById("addressText").textContent = t.addressText;
+            document.getElementById("phoneTitle").textContent = t.phoneTitle;
+            document.getElementById("phoneText").textContent = t.phoneText;
+            document.getElementById("emailTitle").textContent = t.emailTitle;
+            document.getElementById("emailText").textContent = t.emailText;
+            document.getElementById("footer").textContent = t.footer;
+
+            // Update form translations
+            document.getElementById("modalTitle").textContent = t.modalTitle;
+            document.getElementById("modalSubtitle").textContent = t.modalSubtitle;
+            document.getElementById("labelFullName").innerHTML = t.labelFullName + ' <span class="required">*</span>';
+            document.getElementById("labelBirthYear").innerHTML = t.labelBirthYear + ' <span class="required">*</span>';
+            document.getElementById("labelNationality").innerHTML = t.labelNationality + ' <span class="required">*</span>';
+            document.getElementById("labelEducation").innerHTML = t.labelEducation + ' <span class="required">*</span>';
+            document.getElementById("labelAddress").innerHTML = t.labelAddress + ' <span class="required">*</span>';
+            document.getElementById("labelPhone").innerHTML = t.labelPhone + ' <span class="required">*</span>';
+            document.getElementById("labelAbout").textContent = t.labelAbout;
+            document.getElementById("educationPlaceholder").textContent = t.educationPlaceholder;
+            document.getElementById("educationSecondary").textContent = t.educationSecondary;
+            document.getElementById("educationSecondarySpecial").textContent = t.educationSecondarySpecial;
+            document.getElementById("educationHigher").textContent = t.educationHigher;
+            document.getElementById("educationIncompleteHigher").textContent = t.educationIncompleteHigher;
+            document.getElementById("submitBtn").textContent = t.submitBtn;
+            document.getElementById("successTitle").textContent = t.successTitle;
+            document.getElementById("successText").textContent = t.successText;
+            document.getElementById("successBtn").textContent = t.successBtn;
+
+            // Update books translations
+            document.getElementById("booksTitle").textContent = t.booksTitle;
+            document.getElementById("booksSubtitle").textContent = t.booksSubtitle;
+            document.getElementById("clickHint").textContent = t.clickHint;
+            document.getElementById("booksModalTitle").textContent = t.booksModalTitle;
+            document.getElementById("booksModalSubtitle").textContent = t.booksModalSubtitle;
+            document.getElementById("book1Title").textContent = t.book1Title;
+            document.getElementById("book1Author").textContent = t.book1Author;
+            document.getElementById("book1Name").textContent = t.book1Name;
+            document.getElementById("book2Title").textContent = t.book2Title;
+            document.getElementById("book2Author").textContent = t.book2Author;
+            document.getElementById("book2Name").textContent = t.book2Name;
+            document.getElementById("book3Title").textContent = t.book3Title;
+            document.getElementById("book3Author").textContent = t.book3Author;
+            document.getElementById("book3Name").textContent = t.book3Name;
+
+            // Update books modal translations
+            document.getElementById("detailBook1Title").textContent = t.book1Title;
+            document.getElementById("detailBook1Author").textContent = t.book1Author;
+            document.getElementById("detailBook1Name").textContent = t.book1Name;
+            document.getElementById("detailBook1AuthorName").textContent = t.book1Author;
+            document.getElementById("detailBook1Desc").textContent = t.detailBook1Desc;
+            document.getElementById("detailBook1Features").innerHTML = t.detailBook1Features.map(f => '<li>' + f + '</li>').join('');
+
+            document.getElementById("detailBook2Title").textContent = t.book2Title;
+            document.getElementById("detailBook2Author").textContent = t.book2Author;
+            document.getElementById("detailBook2Name").textContent = t.book2Name;
+            document.getElementById("detailBook2AuthorName").textContent = t.book2Author;
+            document.getElementById("detailBook2Desc").textContent = t.detailBook2Desc;
+            document.getElementById("detailBook2Features").innerHTML = t.detailBook2Features.map(f => '<li>' + f + '</li>').join('');
+
+            document.getElementById("detailBook3Title").textContent = t.book3Title;
+            document.getElementById("detailBook3Author").textContent = t.book3Author;
+            document.getElementById("detailBook3Name").textContent = t.book3Name;
+            document.getElementById("detailBook3AuthorName").textContent = t.book3Author;
+            document.getElementById("detailBook3Desc").textContent = t.detailBook3Desc;
+            document.getElementById("detailBook3Features").innerHTML = t.detailBook3Features.map(f => '<li>' + f + '</li>').join('');
+
+            // Update contact modal translations
+            document.getElementById("contactModalTitle").textContent = t.contactModalTitle;
+            document.getElementById("contactModalPhone").textContent = t.contactModalPhone;
+            document.getElementById("contactWhatsApp").textContent = t.contactWhatsApp;
+            document.getElementById("contactTelegram").textContent = t.contactTelegram;
+            document.getElementById("contactCall").textContent = t.contactCall;
+            document.getElementById("contactSms").textContent = t.contactSms;
+            document.getElementById("contactInstagram").textContent = t.contactInstagram;
+
+            // Update tafsir books translations
+            document.getElementById("tafsirClickHint").textContent = t.tafsirClickHint;
+            document.getElementById("tafsirBooksModalTitle").textContent = t.tafsirBooksModalTitle;
+            document.getElementById("tafsirBooksModalSubtitle").textContent = t.tafsirBooksModalSubtitle;
+            document.getElementById("tafsirBook1Title").textContent = t.tafsirBook1Title;
+            document.getElementById("tafsirBook1Author").textContent = t.tafsirBook1Author;
+            document.getElementById("tafsirBook1Name").textContent = t.tafsirBook1Name;
+            document.getElementById("tafsirBook1AuthorName").textContent = t.tafsirBook1Author;
+            document.getElementById("tafsirBook1Desc").textContent = t.tafsirBook1Desc;
+            document.getElementById("tafsirBook1Features").innerHTML = t.tafsirBook1Features.map(f => '<li>' + f + '</li>').join('');
+
+            document.getElementById("tafsirBook2Title").textContent = t.tafsirBook2Title;
+            document.getElementById("tafsirBook2Author").textContent = t.tafsirBook2Author;
+            document.getElementById("tafsirBook2Name").textContent = t.tafsirBook2Name;
+            document.getElementById("tafsirBook2AuthorName").textContent = t.tafsirBook2Author;
+            document.getElementById("tafsirBook2Desc").textContent = t.tafsirBook2Desc;
+            document.getElementById("tafsirBook2Features").innerHTML = t.tafsirBook2Features.map(f => '<li>' + f + '</li>').join('');
+
+            document.getElementById("tafsirBook3Title").textContent = t.tafsirBook3Title;
+            document.getElementById("tafsirBook3Author").textContent = t.tafsirBook3Author;
+            document.getElementById("tafsirBook3Name").textContent = t.tafsirBook3Name;
+            document.getElementById("tafsirBook3AuthorName").textContent = t.tafsirBook3Author;
+            document.getElementById("tafsirBook3Desc").textContent = t.tafsirBook3Desc;
+            document.getElementById("tafsirBook3Features").innerHTML = t.tafsirBook3Features.map(f => '<li>' + f + '</li>').join('');
+        }
+        // Smoothly reveal content as it enters the viewport.
+        const revealItems = document.querySelectorAll(
+            '.section-title, .section-subtitle, .section-divider, .about-text, .feature-item, .teacher-card, .program-card, .book-item, .step, .contact-item'
+        );
+
+        revealItems.forEach((item, index) => {
+            item.classList.add('reveal');
+            item.style.transitionDelay = `${Math.min((index % 4) * 90, 270)}ms`;
+        });
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0.12 });
+
+        revealItems.forEach((item) => revealObserver.observe(item));
+    </script>
+</body>
+</html>
